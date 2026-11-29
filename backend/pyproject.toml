@@ -1,0 +1,42 @@
+[project]
+name = "backend"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "imarag", email = "giannis.marar@hotmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi[all]>=0.165.0",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.3",
+]
+
+[tool.fastapi]
+entrypoint = "src.main:app"
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+extend-exclude = ["migrations"]   # file paths only; remove if you don't have this folder
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "F",    # pyflakes (unused imports, undefined names)
+    "I",    # import sorting
+    "B",    # bugbear (likely bugs)
+    "UP",   # pyupgrade (modern syntax)
+    "N",    # naming conventions
+    "SIM",  # simplifications
+    "C4",   # comprehension cleanups
+    "FAST", # FastAPI-specific checks
+]
+ignore = []   # rule codes you want to disable go here, e.g. ["SIM210"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["src"]
+
+[tool.ruff.format]
+quote-style = "double"
