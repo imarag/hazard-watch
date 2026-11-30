@@ -17,3 +17,4 @@ app = FastAPI(title="Hazard Watch")
 
 app.include_router(layers.router, prefix="/api/layers")
 app.include_router(health.router, prefix="/api/health")
+app.include_router(health.router, prefix="/api/auth")
