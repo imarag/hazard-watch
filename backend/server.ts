@@ -2,13 +2,15 @@ import mongoose from 'mongoose'
 import config from './config.js'
 import { logger } from './utils/logger.js'
 
-const uri = `mongodb+srv://${config.MONGO_DB_USERNAME}:${config.MONGO_DB_PASSWORD}@clustermongo.wn3vaaa.mongodb.net/${config.MONGO_DB_NAME}?appName=ClusterMongo`
+const username = encodeURIComponent(config.MONGO_DB_USERNAME ?? '')
+const password = encodeURIComponent(config.MONGO_DB_PASSWORD ?? '')
+
+const uri = `mongodb+srv://${username}:${password}@clustermongo.wn3vaaa.mongodb.net/${config.MONGO_DB_NAME}?appName=ClusterMongo`
+console.log(uri, "***");
 
 export async function connectDb() {
-  try {
-    await mongoose.connect(uri)
-    logger.info('Connected to MongoDB')
-  } catch (error) {
-    logger.error('Failed to connect to MongoDB:', error)
-  }
+  logger.info(
+    `[db] connecting... username set: ${Boolean(username)}, password set: ${Boolean(password)}, db: ${config.MONGO_DB_NAME}`,
+  )
+  await mongoose.connect(uri, { serverSelectionTimeoutMS: 8000 })
 }

@@ -25,7 +25,6 @@ const envConfig = {
   MONGO_DB_NAME: process.env['MONGO_DB_NAME'],
   RESEND_API_KEY: process.env['RESEND_API_KEY'],
   MAIL_FROM: process.env['MAIL_FROM'],
-  CLIENT_URL: process.env['CLIENT_URL'],
 }
 
 const rawConfig = {
@@ -45,7 +44,6 @@ const configSchema = z.object({
   MONGO_DB_NAME: z.string(),
   RESEND_API_KEY: z.string(),
   MAIL_FROM: z.string(),
-  CLIENT_URL: z.string(),
   REFRESH_TOKEN_DUR: z.number(),
   ACCESS_TOKEN_DUR: z.number(),
 })
